@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Splat Clearance</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<noscript>This local viewer requires JavaScript. The CSV and JSON files work without it.</noscript>
+<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><g stroke-width="3.4"><path d="M5 5h0m7-2h0m7 3h0M4 12h0m7-1h0m9 2h0M5 19h0m8 2h0m5-3h0"/></g></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m10 6h-4m-6 10v-4M2 12h4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+  <symbol id="above" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 9h8v6H8z"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13l-5-5m5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M6 5v14m12-14v14L9 12z" fill="currentColor"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M18 5v14M6 5v14l9-7z" fill="currentColor"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-5-5 5 5-5 5M8 7l-5 5 5 5"/></symbol>
+  <symbol id="path" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h9a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h9" stroke-dasharray="3 3"/></symbol>
+  <symbol id="low" viewBox="0 0 24 24"><path d="m3 5 9 11 9-11M4 20h16"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 4v16h18M6 9l5 5 5-9 5 5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="focusIcon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></symbol>
+ </defs>
+</svg>
+<header>
+ <div class="top">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <path fill="#153c39" d="M2 9 17 1v7L8 13v10l9 5v7L2 27zM34 27l-15 8v-7l9-5V13l-9-5V1l15 8z"/>
+      <path fill="#ef6936" d="m10 17 8-4.5 8 4.5v4l-8 4.5-8-4.5z"/>
+    </svg><span>Splat Clearance</span>
+  </div>
+  <div class="breadcrumb"><span id="sceneTitle"></span><small id="kind"></small></div>
+  <div class="actions">
+   <button id="help" class="plain" data-tip="about"><svg><use href="#info"/></svg><span data-key="method"></span></button>
+   <button id="lang" class="plain"></button>
+   <div class="menuHost">
+    <button id="saveBtn" class="primary" aria-expanded="false" aria-controls="download">
+      <svg><use href="#save"/></svg><span data-key="export"></span><svg class="small"><use href="#down"/></svg>
+    </button>
+    <div class="drop" id="download" hidden>
+     <button id="csv" data-key="csv"></button>
+     <button id="intervalCsv" data-key="intervalCsv"></button>
+     <button id="json" data-key="json"></button>
+     <button id="png" data-key="png"></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="smallTitle"><strong id="mobileTitle"></strong><small id="mobileKind"></small></div>
+ <div id="notice" role="status" hidden><span id="warning"></span><button id="nextReview" hidden></button></div>
+ <div class="surface">
+  <section class="view" id="view">
+    <canvas id="world" tabindex="0" data-tip="control"></canvas>
+    <canvas id="mark" aria-hidden="true"></canvas>
+    <div class="toggles">
+      <div class="layer segmented">
+        <button id="solid"><svg><use href="#cube"/></svg><span data-key="solid"></span></button>
+        <button id="splats"><svg><use href="#cloud"/></svg><span>3DGS</span></button>
+      </div>
+      <button id="wire" data-tip="wire" class="tile"><svg><use href="#above"/></svg></button>
+      <button id="trail" data-tip="path" class="tile"><svg><use href="#path"/></svg></button>
+    </div>
+    <div id="modeDetails"></div>
+    <div class="rail">
+      <button data-tip="reset" id="home"><svg><use href="#reset"/></svg></button>
+      <button data-tip="top" id="topView"><svg><use href="#above"/></svg></button>
+      <button data-tip="focus" id="focus"><svg><use href="#focusIcon"/></svg></button>
+      <i></i>
+      <button data-tip="in" id="zoomIn"><svg><use href="#add"/></svg></button>
+      <button data-tip="out" id="zoomOut"><svg><use href="#minus"/></svg></button>
+    </div>
+    <div class="hint"><svg><use href="#mouse"/></svg><span data-key="hint"></span></div>
+  </section>
+
+  <aside>
+    <div class="switcher">
+     <div class="smallhead"><span data-key="walk"></span><span id="number"></span></div>
+     <div id="motions" class="segmented"></div>
+    </div>
+    <div class="readout">
+      <div class="keyline"><span data-key="now"></span><span id="state"></span></div>
+      <div class="value"><strong id="gap"></strong><span>mm</span></div>
+      <div class="pair"><i class="partDot"></i><b id="part"></b><svg><use href="#arrow"/></svg><i class="propDot"></i><b id="obj"></b></div>
+      <div class="meta" id="estimate"></div>
+    </div>
+    <button class="jump" id="jump" data-tip="goMin">
+       <svg><use href="#low"/></svg>
+       <span class="jumpTitle" data-key="min"></span><span id="minTime"></span><strong id="minGap"></strong>
+       <svg class="jumpIcon"><use href="#target"/></svg>
+    </button>
+    <div class="rank">
+      <div class="smallhead"><span data-key="byObject"></span><span>mm</span></div>
+      <div id="ranking"></div>
+    </div>
+    <div class="summary">
+      <div><span data-key="search"></span><strong id="range"></strong></div>
+      <div><span data-key="review"></span><strong id="unknown"></strong></div>
+      <button id="points"><span data-key="coordinates"></span><svg class="small"><use href="#down"/></svg></button>
+    </div>
+  </aside>
+
+  <section class="time">
+    <div class="plotHeader">
+      <div class="transport">
+        <button id="prevBtn" data-tip="prev"><svg><use href="#prev"/></svg></button>
+        <button id="playBtn"><svg><use id="playSymbol" href="#play"/></svg></button>
+        <button id="nextBtn" data-tip="next"><svg><use href="#next"/></svg></button>
+        <div class="digits"><strong id="second"></strong><span id="duration"></span></div>
+        <button id="speed" data-tip="speed">1×</button>
+      </div>
+      <div class="legend">
+        <button id="signal" data-tip="magnifyChart"><svg><use href="#chart"/></svg><span id="chartMode"></span></button>
+        <span><i></i><span id="nearLabel"></span></span>
+      </div>
+    </div>
+    <div class="graph" id="graph">
+      <canvas id="plot"></canvas>
+      <input id="scrub" data-tip="scrub" type="range" min="0" max="100" step="1" value="0">
+    </div>
+  </section>
+ </div>
+ <footer>
+  <div><i></i><span id="foot"></span></div>
+  <span id="stats"></span>
+ </footer>
+</main>
+<dialog id="panel">
+ <div class="panelHead"><h2 id="panelTitle"></h2><button id="closeBtn" data-tip="close"><svg><use href="#close"/></svg></button></div>
+ <div id="panelContent"></div>
+</dialog>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

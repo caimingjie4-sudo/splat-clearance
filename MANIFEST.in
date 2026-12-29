@@ -1,0 +1,6 @@
+include README.md README_zh.md PACKAGE.md LICENSE
+recursive-include examples *.py *.json
+recursive-include tests *.py
+recursive-include docs *.md
+include docs/preview.png
+include scripts/build_dist.py requirements/build-py312.txt

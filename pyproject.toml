@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splat-clearance"
+version = "0.1.0"
+description = "Measure moving body clearance in calibrated 3D Gaussian splat scenes and inspect close passes in an offline 3D report."
+readme = "PACKAGE.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["3dgs", "motion", "clearance", "geometry", "gaussian-splatting"]
+
+[project.scripts]
+splat-clearance = "splat_clearance.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["splat_clearance", "splat_clearance.viewer"]
+
+[tool.setuptools.package-data]
+"splat_clearance.viewer" = ["*.html", "*.css", "*.js"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP", "RUF007"]

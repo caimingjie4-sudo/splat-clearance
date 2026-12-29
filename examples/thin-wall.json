@@ -1,0 +1,16 @@
+{
+  "format": "splat-clearance/1",
+  "title": "Between two samples",
+  "near_m": 0.05,
+  "uncertainty_m": 0.002,
+  "scene": [
+    {"id":"wall","type":"box","center":[0,1,0],"size":[0.02,2,1.2]}
+  ],
+  "body": [{"id":"arm","a":"elbow","b":"wrist","radius":0.04}],
+  "motions": [
+    {"id":"crossing","frames":[
+      {"time":0,"joints":{"elbow":[-0.30,1.4,0],"wrist":[-0.30,1.1,0]}},
+      {"time":1,"joints":{"elbow":[0.30,1.4,0],"wrist":[0.30,1.1,0]}}
+    ]}
+  ]
+}
